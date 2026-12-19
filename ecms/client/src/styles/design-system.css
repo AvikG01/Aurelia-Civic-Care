@@ -1,0 +1,1233 @@
+/* ==========================================================================
+   Aurelia Civic Care — Design System & Accessibility Tokens
+   UNESCO-Aligned Civic Senior Care & Social Resilience Platform (SDG 3 & 10)
+   ========================================================================== */
+
+:root {
+  /* Soft Blues (Trust & Clinical Calm) */
+  --color-blue-primary: #4a7c9b;
+  --color-blue-deep: #2c4a5e;
+  --color-blue-mist: #e8f1f5;
+
+  /* Muted Greens (Healing & Vitality) */
+  --color-green-primary: #5e8c7b;
+  --color-green-sage: #8fb3a5;
+  --color-green-mint: #edf4f1;
+
+  /* Warm Neutrals (Humanity & Comfort) */
+  --color-canvas: #f9f7f4;
+  --color-surface-frosted: rgba(255, 255, 255, 0.86);
+  --color-surface-solid: #ffffff;
+  --color-warm-sand: #efece6;
+  --color-text-charcoal: #1f2933;
+  --color-text-muted: #52606d;
+  --color-border-subtle: rgba(44, 74, 94, 0.14);
+
+  /* Semantic Status */
+  --color-status-valid: #5e8c7b;
+  --color-status-warning: #d99b43;
+  --color-status-alert: #c85a53;
+
+  /* Typography & Radii */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Glass */
+  --shadow-card: 0 10px 30px -10px rgba(31, 41, 51, 0.12),
+    0 2px 8px -2px rgba(44, 74, 94, 0.06);
+  --shadow-elevated: 0 20px 45px -15px rgba(31, 41, 51, 0.18);
+  --glass-blur: blur(12px);
+  --focus-ring: 0 0 0 3px rgba(74, 124, 155, 0.45);
+}
+
+/* ==========================================================================
+   Senior Accessibility Font Scaling & High Contrast Overrides
+   ========================================================================== */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+html[data-font-scale="100"] {
+  font-size: 16px;
+}
+
+html[data-font-scale="115"] {
+  font-size: 18.4px;
+}
+
+html[data-font-scale="130"] {
+  font-size: 20.8px;
+}
+
+html[data-high-contrast="true"] {
+  --color-canvas: #ffffff;
+  --color-surface-frosted: rgba(255, 255, 255, 0.98);
+  --color-surface-solid: #ffffff;
+  --color-warm-sand: #f0f4f8;
+  --color-text-charcoal: #0b1218;
+  --color-text-muted: #1f2933;
+  --color-blue-primary: #1d4ed8;
+  --color-blue-deep: #0f2942;
+  --color-green-primary: #14532d;
+  --color-border-subtle: #1f2933;
+  --focus-ring: 0 0 0 4px #1d4ed8;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-text-charcoal);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   <BackdropShell> — Full-Bleed Background Image + Translucent Glass Overlays
+   ========================================================================== */
+
+.aurelia-backdrop-shell {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--color-canvas);
+}
+
+.aurelia-backdrop-media {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: blur(3px) saturate(0.92);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.aurelia-backdrop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  pointer-events: none;
+  transition: background 0.25s ease;
+}
+
+.aurelia-backdrop-overlay--warm-neutral {
+  background: linear-gradient(
+    145deg,
+    rgba(249, 247, 244, 0.82) 0%,
+    rgba(239, 236, 230, 0.82) 60%,
+    rgba(232, 241, 245, 0.78) 100%
+  );
+}
+
+.aurelia-backdrop-overlay--soft-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(232, 241, 245, 0.86) 0%,
+    rgba(249, 247, 244, 0.82) 55%,
+    rgba(44, 74, 94, 0.34) 100%
+  );
+}
+
+html[data-high-contrast="true"] .aurelia-backdrop-overlay--warm-neutral,
+html[data-high-contrast="true"] .aurelia-backdrop-overlay--soft-blue {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.aurelia-backdrop-content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Frosted Glass Surfaces & Aurelia Cards
+   ========================================================================== */
+
+.aurelia-glass-card,
+.content .card {
+  background: var(--color-surface-frosted);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-charcoal);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+html[data-high-contrast="true"] .aurelia-glass-card,
+html[data-high-contrast="true"] .content .card {
+  border-width: 2px;
+  border-color: var(--color-text-charcoal);
+}
+
+.content .card-header {
+  padding: 1.25rem 1.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: transparent;
+}
+
+.content .card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.content .card-title,
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6 {
+  color: var(--color-text-charcoal);
+  font-weight: 700;
+}
+
+.content .card-category,
+.content .description {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.content .card-stats .icon-big {
+  font-size: 2.25rem;
+  color: var(--color-blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-blue-mist);
+}
+
+/* ==========================================================================
+   Global Senior Accessibility Bar
+   ========================================================================== */
+
+.aurelia-a11y-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.625rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 2px 8px rgba(31, 41, 51, 0.06);
+  flex-wrap: wrap;
+}
+
+html[data-high-contrast="true"] .aurelia-a11y-bar {
+  border: 2px solid var(--color-text-charcoal);
+  background: #ffffff;
+}
+
+.aurelia-a11y-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-blue-deep);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding-right: 0.25rem;
+  white-space: nowrap;
+}
+
+.aurelia-a11y-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.aurelia-a11y-btn {
+  border: 1px solid transparent;
+  background: var(--color-warm-sand);
+  color: var(--color-text-charcoal);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  line-height: 1.25;
+}
+
+.aurelia-a11y-btn:hover {
+  background: var(--color-blue-mist);
+  color: var(--color-blue-deep);
+}
+
+.aurelia-a11y-btn.is-active {
+  background: var(--color-blue-deep);
+  color: #ffffff;
+  border-color: var(--color-blue-deep);
+}
+
+html[data-high-contrast="true"] .aurelia-a11y-btn {
+  border: 1px solid var(--color-text-charcoal);
+}
+
+html[data-high-contrast="true"] .aurelia-a11y-btn.is-active {
+  background: #0b1218;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Aurelia Portal Layout (Sidebar + Topbar + Main Panel)
+   ========================================================================== */
+
+.aurelia-portal-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.aurelia-sidebar {
+  width: 268px;
+  flex-shrink: 0;
+  background: rgba(44, 74, 94, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f9f7f4;
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 30;
+  transition: width 0.25s ease, transform 0.25s ease;
+}
+
+.aurelia-sidebar.is-collapsed {
+  width: 82px;
+}
+
+.aurelia-sidebar.is-collapsed .aurelia-brand-text,
+.aurelia-sidebar.is-collapsed .aurelia-sidebar-label,
+.aurelia-sidebar.is-collapsed .aurelia-sidebar-footer-text {
+  display: none;
+}
+
+.aurelia-sidebar.is-collapsed .aurelia-sidebar-brand {
+  justify-content: center;
+  padding: 1.25rem 0.75rem;
+}
+
+.aurelia-sidebar.is-collapsed .aurelia-sidebar-link {
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+html[data-high-contrast="true"] .aurelia-sidebar {
+  background: #0f2942;
+  border-right: 2px solid #ffffff;
+}
+
+.aurelia-sidebar-brand {
+  padding: 1.35rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+.aurelia-sidebar-brand:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.aurelia-brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--color-green-primary), var(--color-blue-primary));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.aurelia-brand-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.aurelia-brand-subtitle {
+  font-size: 0.7rem;
+  color: #cbd5e0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.aurelia-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.75rem;
+  list-style: none;
+  margin: 0;
+}
+
+.aurelia-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.72rem 0.95rem;
+  margin-bottom: 0.35rem;
+  border-radius: 12px;
+  border-left: 3px solid transparent;
+  color: rgba(249, 247, 244, 0.88);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.18s ease;
+}
+
+.aurelia-sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.aurelia-sidebar-link.active {
+  background: var(--color-green-primary);
+  border-left-color: var(--color-green-sage);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.aurelia-sidebar-footer {
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  color: rgba(232, 241, 245, 0.85);
+}
+
+.aurelia-main-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.aurelia-topbar {
+  position: sticky;
+  top: 0.85rem;
+  z-index: 20;
+  margin: 0.85rem 1.5rem 0;
+  border-radius: 16px;
+  background: var(--color-surface-frosted);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  padding: 0.7rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.aurelia-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--color-green-mint);
+  color: var(--color-green-primary);
+  border: 1px solid rgba(94, 140, 123, 0.35);
+}
+
+.aurelia-collapse-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-solid);
+  color: var(--color-blue-deep);
+  border-radius: 10px;
+  padding: 0.42rem 0.55rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.aurelia-collapse-toggle:hover {
+  background: var(--color-blue-mist);
+}
+
+html[data-high-contrast="true"] .aurelia-topbar {
+  background: #ffffff;
+  border: 2px solid var(--color-text-charcoal);
+}
+
+.aurelia-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.aurelia-topbar-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-blue-deep);
+}
+
+.aurelia-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.aurelia-mobile-toggle {
+  display: none;
+  border: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-solid);
+  color: var(--color-blue-deep);
+  border-radius: 10px;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+}
+
+.aurelia-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .aurelia-sidebar,
+  .aurelia-sidebar.is-collapsed {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 268px;
+    transform: translateX(-100%);
+  }
+
+  .aurelia-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .aurelia-sidebar.is-collapsed .aurelia-brand-text,
+  .aurelia-sidebar.is-collapsed .aurelia-sidebar-label,
+  .aurelia-sidebar.is-collapsed .aurelia-sidebar-footer-text {
+    display: block;
+  }
+
+  .aurelia-collapse-toggle {
+    display: none;
+  }
+
+  .aurelia-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .aurelia-topbar {
+    margin: 0.75rem 1rem 0;
+  }
+
+  .aurelia-sidebar-backdrop.is-open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 41, 51, 0.45);
+    z-index: 25;
+  }
+}
+
+.aurelia-content-area,
+.content {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.aurelia-footer {
+  padding: 1rem 1.5rem;
+  background: rgba(249, 247, 244, 0.82);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   Clean Layout, Table, Form & Button Primitives (Replaces Legacy Bootstrap/SCSS)
+   ========================================================================== */
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -0.75rem;
+  margin-right: -0.75rem;
+}
+
+.row > [class*="col"] {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.col {
+  flex: 1 0 0%;
+}
+
+@media (min-width: 768px) {
+  .col-md-2 { flex: 0 0 16.6667%; max-width: 16.6667%; }
+  .col-md-3 { flex: 0 0 25%; max-width: 25%; }
+  .col-md-4 { flex: 0 0 33.3333%; max-width: 33.3333%; }
+  .col-md-6 { flex: 0 0 50%; max-width: 50%; }
+  .col-md-8 { flex: 0 0 66.6667%; max-width: 66.6667%; }
+  .col-md-9 { flex: 0 0 75%; max-width: 75%; }
+  .col-md-12 { flex: 0 0 100%; max-width: 100%; }
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0;
+  color: var(--color-text-charcoal);
+}
+
+.table th {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-blue-deep);
+  background: var(--color-blue-mist);
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: rgba(232, 241, 245, 0.45);
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-blue-deep);
+  margin-bottom: 0.35rem;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text-charcoal);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(44, 74, 94, 0.24);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  border-color: var(--color-blue-primary);
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.input-group {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+
+.input-group .form-control {
+  flex: 1 1 auto;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.input-group-append .input-group-text {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  background: var(--color-blue-mist);
+  color: var(--color-blue-deep);
+  border: 1px solid rgba(44, 74, 94, 0.24);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background-color: var(--color-blue-primary);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.1s ease, box-shadow 0.18s ease;
+  text-decoration: none;
+}
+
+.btn:hover:not(:disabled) {
+  background-color: var(--color-blue-deep);
+  color: #ffffff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-blue-primary);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--color-warm-sand);
+  color: var(--color-text-charcoal);
+  border-color: var(--color-border-subtle);
+}
+
+.btn-danger {
+  background-color: var(--color-status-alert);
+  color: #ffffff;
+}
+
+.btn-round {
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Semantic Status Badges & Civic SDG Pill
+   ========================================================================== */
+
+.aurelia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.aurelia-badge--valid {
+  background: var(--color-green-mint);
+  color: var(--color-status-valid);
+  border: 1px solid rgba(94, 140, 123, 0.35);
+}
+
+.aurelia-badge--warning {
+  background: #fdf6ea;
+  color: #9e6a1c;
+  border: 1px solid rgba(217, 155, 67, 0.45);
+}
+
+.aurelia-badge--alert {
+  background: #fbeeed;
+  color: var(--color-status-alert);
+  border: 1px solid rgba(200, 90, 83, 0.35);
+}
+
+.aurelia-sdg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-green-mint);
+  color: var(--color-green-primary);
+  border: 1px solid var(--color-green-sage);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Split-Screen Glassmorphic Auth Layout
+   ========================================================================== */
+
+.aurelia-auth-split {
+  width: 100%;
+  max-width: 1060px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-elevated);
+}
+
+.aurelia-auth-hero {
+  background: linear-gradient(
+    145deg,
+    rgba(44, 74, 94, 0.88) 0%,
+    rgba(74, 124, 155, 0.82) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f9f7f4;
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.aurelia-auth-form-panel {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+html[data-high-contrast="true"] .aurelia-auth-hero {
+  background: #0f2942;
+}
+
+html[data-high-contrast="true"] .aurelia-auth-form-panel {
+  background: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .aurelia-auth-split {
+    grid-template-columns: 1fr;
+  }
+
+  .aurelia-auth-hero {
+    padding: 2rem 1.5rem;
+  }
+
+  .aurelia-auth-form-panel {
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ==========================================================================
+   Public Homepage — Hero, UNESCO Mission Banner & Interactive Role Previews
+   ========================================================================== */
+
+.aurelia-public-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.aurelia-public-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(44, 74, 94, 0.88) 0%,
+    rgba(74, 124, 155, 0.72) 52%,
+    rgba(249, 247, 244, 0.78) 100%
+  );
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+html[data-high-contrast="true"] .aurelia-public-hero-scrim {
+  background: rgba(15, 41, 66, 0.92);
+}
+
+.aurelia-public-nav {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+  margin: 1rem auto 0;
+  padding: 0.75rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.aurelia-mission-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  background: var(--color-surface-frosted);
+}
+
+.aurelia-role-card {
+  text-align: left;
+  width: 100%;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-frosted);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid var(--color-border-subtle);
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.aurelia-role-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-blue-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.aurelia-role-card.is-selected {
+  border-color: var(--color-green-primary);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(237, 244, 241, 0.92) 100%
+  );
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ==========================================================================
+   Phase 5: Bento Grid, Page Banners, Slide-Over Drawer & 7-Day Shift Grid
+   ========================================================================== */
+
+.aurelia-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.aurelia-bento-4 { grid-column: span 4; }
+.aurelia-bento-5 { grid-column: span 5; }
+.aurelia-bento-6 { grid-column: span 6; }
+.aurelia-bento-7 { grid-column: span 7; }
+.aurelia-bento-8 { grid-column: span 8; }
+.aurelia-bento-12 { grid-column: span 12; }
+
+@media (max-width: 1024px) {
+  .aurelia-bento-4,
+  .aurelia-bento-5,
+  .aurelia-bento-6,
+  .aurelia-bento-7,
+  .aurelia-bento-8 {
+    grid-column: span 12;
+  }
+}
+
+.aurelia-page-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+  min-height: 158px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+}
+
+.aurelia-page-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(44, 74, 94, 0.9) 0%,
+    rgba(74, 124, 155, 0.78) 55%,
+    rgba(249, 247, 244, 0.72) 100%
+  );
+  backdrop-filter: blur(2px);
+}
+
+.aurelia-page-banner-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: #ffffff;
+}
+
+.aurelia-segmented-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  background: var(--color-warm-sand);
+  border-radius: 14px;
+  border: 1px solid var(--color-border-subtle);
+}
+
+.aurelia-tab-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.86rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.16s ease;
+}
+
+.aurelia-tab-btn:hover {
+  color: var(--color-blue-deep);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.aurelia-tab-btn.is-active {
+  background: var(--color-surface-solid);
+  color: var(--color-blue-deep);
+  border-color: var(--color-border-subtle);
+  box-shadow: 0 2px 8px rgba(31, 41, 51, 0.08);
+}
+
+.aurelia-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 51, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.aurelia-drawer-panel {
+  width: min(640px, 100vw);
+  height: 100vh;
+  background: rgba(249, 247, 244, 0.98);
+  backdrop-filter: blur(16px);
+  border-left: 1px solid var(--color-border-subtle);
+  box-shadow: -12px 0 36px rgba(31, 41, 51, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.aurelia-drawer-header {
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--color-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.aurelia-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.aurelia-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+}
+
+.aurelia-day-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.aurelia-medical-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: var(--color-blue-mist);
+  color: var(--color-blue-deep);
+  border: 1px solid rgba(74, 124, 155, 0.25);
+}
+
+.aurelia-alert {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.aurelia-alert--success {
+  background: var(--color-green-mint);
+  color: var(--color-green-primary);
+  border: 1px solid var(--color-green-sage);
+}
+
+.aurelia-alert--warning {
+  background: #fdf6ea;
+  color: #8c5a12;
+  border: 1px solid rgba(217, 155, 67, 0.45);
+}
+
+.aurelia-alert--error {
+  background: #fbeeed;
+  color: var(--color-status-alert);
+  border: 1px solid rgba(200, 90, 83, 0.4);
+}
+
+.aurelia-alert--info {
+  background: var(--color-blue-mist);
+  color: var(--color-blue-deep);
+  border: 1px solid rgba(74, 124, 155, 0.35);
+}
+
+@media print {
+  .aurelia-no-print {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Phase 6: Contract Progress Bar & Senior Quick-Action Cards
+   ========================================================================== */
+
+.aurelia-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-warm-sand);
+  border: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+}
+
+.aurelia-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 0.35s ease;
+}
+
+.aurelia-progress-fill--valid {
+  background: linear-gradient(90deg, var(--color-blue-primary), var(--color-green-primary));
+}
+
+.aurelia-progress-fill--expired {
+  background: var(--color-status-alert);
+}
+
+.aurelia-quick-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-frosted);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  color: var(--color-text-charcoal);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.aurelia-quick-link-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-blue-primary);
+  box-shadow: var(--shadow-elevated);
+  text-decoration: none;
+  color: var(--color-text-charcoal);
+}
